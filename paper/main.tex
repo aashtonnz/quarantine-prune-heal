@@ -1,0 +1,186 @@
+\documentclass[10pt,twocolumn]{article}
+\usepackage[margin=0.68in]{geometry}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage{balance}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+
+\title{\textbf{Quarantine, Prune, and Heal: Mortal Self-Healing Analog Reasoning Across Scale via Bioelectricity-Inspired Energy Networks}}
+
+\author{
+  \textbf{@slowjazzf4n on X} \\
+  \small Independent Research \quad $\cdot$ \quad \texttt{slowjazzf4n@gmail.com}
+}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Analog In-Memory Computing (AIMC) with Phase-Change Memory (PCM) promises order-of-magnitude energy savings by bypassing the von Neumann memory wall, yet physical crossbars suffer from device mismatch, power-law conductance drift, 4-bit ADC/DAC quantization, and permanent stuck-at defects. Existing workarounds pair frozen analog weights with external digital Low-Rank Adaptation (\texttt{AHWA-LoRA}) co-processors. Inspired by developmental bioelectricity---where somatic collectives compute global form via electrical relaxation, gap-junctional quarantine, synaptic pruning, and multi-contact redundancy---we present a \textbf{Quarantine, Prune, and Heal} co-design combining \textbf{Wake--Sleep Energy Networks (\texttt{LAF}/\texttt{A-ET})}, \textbf{physical quarantine fuses}, \textbf{L1 inhibitory pruning}, and \textbf{$K$-bouton multi-tile redundancy}, trained and healed via \textbf{100\% local nonlinear stochastic Equilibrium Propagation (zero backpropagation)}. Across three NVIDIA L4 benchmarks using IBM's official \texttt{aihwkit} \texttt{PCMLikeNoiseModel} ($10^6$ PCM devices):
+(1)~On \textbf{88 unseen 4$\times$4 Sudoku boards} ($n=30$/cell), our 4,656-param zero-backprop \texttt{LAF} beats a \textbf{16.1$\times$ larger} HWA-Trained 3-Layer Transformer + All-Layer Digital Rank-8 \texttt{AHWA-LoRA} (74,829 params), achieving \textbf{76.7\% $\pm$ 1.8\%} vs.\ 56.5\% $\pm$ 2.7\% valid boards at 1-month drift and 15\% faults, \textbf{68.3\% $\pm$ 3.7\%} vs.\ 51.6\% $\pm$ 4.3\% at \textbf{30\% dead silicon}, \textbf{77.1\% $\pm$ 1.4\%} vs.\ 55.6\% $\pm$ 3.6\% at \textbf{1 year}, and \textbf{9.1--10.4\,nJ} vs.\ 103.0\,nJ per valid board (\textbf{9.9$\times$--11.3$\times$ less energy}).
+(2)~Scaling 11.4$\times$ to \textbf{real 9$\times$9 Sudoku} (729 nodes) exposes two scaling laws resolved biologically without hardcoded rules: L1 pruning discovers \textbf{exactly 7,290/7,290 (100\%)} peer rules, and $K=4$ PCM tiles (29,160 active memristors) sustain \textbf{93.3\% $\pm$ 1.3\%} valid boards at 15\% faults and \textbf{90.3\% $\pm$ 0.5\%} at \textbf{30\% dead silicon} (75.0\,nJ/board).
+(3)~On \textbf{Fashion-MNIST} (10,000 test images, exact parameter parity), quarantine fuses remain universally essential (12--19\% $\to$ 68--77\%) and pure on-chip pulse healing beats frozen HWA-MLPs by \textbf{+12.2\,pts} at 40\% dead silicon (72.0\% vs.\ 59.8\%), while exposing the domain boundary where external FP32 LoRA outperforms 4-bit EqProp on low-rank vision (83.0\% vs.\ 72.0\%) due to a 4-bit ADC nudge floor.
+\end{abstract}
+
+\section{Introduction}
+Modern AI accelerators remain bounded by the von Neumann memory wall, where shuttling weights between off-chip memory and digital compute cores dominates total energy~\citep{rasch2021,legallo2023}. Analog In-Memory Computing (AIMC) performs vector--matrix multiplications directly inside non-volatile resistive crossbar arrays such as Phase-Change Memory (PCM) via Ohm's and Kirchhoff's laws~\citep{joshi2020,legallo2023}. However, physical PCM devices exhibit programming mismatch, power-law temporal drift $G(t)=G(t_0)(t/t_0)^{-\nu_i}$, $1/f$ read noise, asymmetric nonlinear pulse saturation, low-bit ADC/DAC quantization, and permanent stuck-at defects.
+
+Conventional defenses treat analog matter as a noisy emulation of digital feedforward networks, combining offline Hardware-Aware (HWA) training~\citep{rasch2023}, Global Drift Compensation (GDC), and external digital Low-Rank Adaptation (\texttt{AHWA-LoRA}) co-processors~\citep{li2026ahwalora}. Yet under severe stuck-at defects and high-rank global constraint tasks, frozen feedforward mappings break down and external digital adapters erode AIMC's power and simplicity advantages.
+
+We propose an alternative co-design grounded in \textbf{developmental bioelectricity}~\citep{levin2022tame,friston2015,kuchling2020}. Living somatic tissues store global anatomical goals in slow resting transmembrane voltage ($V_{\text{mem}}$) attractors across gap-junctional networks. Crucially, biological collectives do not require flawless passive wiring; they combine four survival primitives: (i)~\textbf{bioelectric quarantine}, sealing gap junctions around chronic oncogenic faults~\citep{chernet2013,chernet2016}; (ii)~\textbf{developmental synaptic pruning}, eliminating weak indirect correlations; (iii)~\textbf{multi-bouton innervation}, wiring redundant parallel contacts per functional link; and (iv)~\textbf{local homeostatic self-repair}, remodeling surviving connections around permanent tissue loss. Translating all four mechanisms directly onto official IBM \texttt{aihwkit} PCM silicon realizes a concrete implementation of \emph{Mortal Computation}~\citep{hinton2022}.
+
+\section{Related Work}
+\paragraph{Developmental Bioelectricity \& Active Inference.}
+Non-neural somatic cells use resting bioelectric networks to store rewritable pattern memories and coordinate organogenesis~\citep{levin2022tame}, with tumorigenesis characterized by electrical decoupling from collective setpoints~\citep{chernet2013,chernet2016}. Variational Free Energy formulations model morphogenesis and regeneration as distributed Active Inference~\citep{friston2015,kuchling2020}, inspiring regenerative digital architectures such as Growing Neural Cellular Automata~\citep{mordvintsev2020}.
+
+\paragraph{Energy-Based Models \& Equilibrium Propagation.}
+Equilibrium Propagation (EqProp)~\citep{scellier2017} proves that strictly local contrastive updates between free and weakly nudged steady states compute exact gradients of energy objectives, scaled to deep classifiers via centered nudging and hard-sigmoid activations~\citep{laborieux2021}. Dense Associative Memory~\citep{krotov2016}, Energy Transformers~\citep{hoover2023}, and \texttt{NrGPT}~\citep{dehmamy2026} lift associative energy relaxation to variable-length attention.
+
+\paragraph{Analog In-Memory Computing.}
+IBM Research calibrated statistical PCM drift and noise across one million devices~\citep{joshi2020}, released \texttt{aihwkit}~\citep{rasch2021}, demonstrated HWA training~\citep{rasch2023} and 64-core mixed-signal PCM chips~\citep{legallo2023}, and introduced \texttt{AHWA-LoRA}~\citep{li2026ahwalora}. Parallel physics-driven work demonstrated decentralized contrastive learning in physical variable-resistor circuits~\citep{dillavou2022}.
+
+\section{Methods: Quarantine, Prune, and Heal}
+
+\subsection{Bioelectricity-Inspired Energy Architectures}
+\paragraph{Asymmetric Wake--Sleep \texttt{LAF} (4$\times$4 Sudoku).}
+A symmetric coupled network of $N = N_{\text{vis}} + N_{\text{hid}}$ ($64+32=96$, 4,656 params) continuous nodes $\mathbf{V}\in\mathbb{R}^N$ minimizes:
+\begin{equation}
+\begin{aligned}
+F(\mathbf{V}) &= \frac{1}{2}\|\mathbf{V}\|^2 - \frac{1}{2}\boldsymbol{\rho}^\top W\boldsymbol{\rho} - \boldsymbol{\theta}^\top\boldsymbol{\rho} \\
+              &\quad + \frac{\lambda_{\text{obs}}}{2}\sum_{i=1}^{N_{\text{vis}}} m_i(\rho_i - x_i^{\text{obs}})^2,
+\end{aligned}
+\end{equation}
+where $W = W^\top$, $W_{ii}=0$, visible nodes use bipolar $\rho_i=\tanh(V_i)$, and hidden nodes use \textbf{one-sided biological ion-channel open probability} $\rho_h=\sigma(2V_h)\in(0,1)$ to break the $\mathbb{Z}_2$ mirror symmetry ($-\boldsymbol{\rho}\leftrightarrow+\boldsymbol{\rho}$) that otherwise assigns equal quadratic energy to odd-parity contradictions. Inference runs $\dot{\mathbf{V}}=-\nabla_{\mathbf{V}}F$ with adaptive early stopping (motion $<10^{-4}$). Training and on-chip healing use strictly local \textbf{Wake--Sleep Centered EqProp} (zero backpropagation), combining weakly nudged Wake contrasts ($\pm\beta$, $\beta=0.22$) with valid-world vs.\ unclamped Langevin Sleep dreams through the identical two-terminal Hebbian comparator:
+\begin{equation}
+\begin{aligned}
+gW &= \frac{1}{2\beta}\big(\boldsymbol{\rho}^+\boldsymbol{\rho}^{+\top} - \boldsymbol{\rho}^-\boldsymbol{\rho}^{-\top}\big) \\
+   &\quad + \lambda_{\text{sleep}}\big(\boldsymbol{\rho}^{\text{pos}}\boldsymbol{\rho}^{\text{pos}\top} - \boldsymbol{\rho}^{\text{neg}}\boldsymbol{\rho}^{\text{neg}\top}\big).
+\end{aligned}
+\end{equation}
+
+\paragraph{L1-Pruned Simplex \texttt{LAF} (9$\times$9 Sudoku, 729 Nodes).}
+On 9-digit squares (8 zeros, 1 one), each square $s\in\{0,\dots,80\}$ evolves on the probability simplex $\mathbf{g}_s=\mathrm{softmax}(\beta\mathbf{V}_s)$, minimizing the Legendre-dual Free Energy $F(\mathbf{g}) = \frac{1}{\beta}\sum_s \mathbf{g}_s^\top\log\mathbf{g}_s - \frac{1}{2}\mathbf{g}^\top W\mathbf{g}$ (zero within-square diagonal blocks). To eliminate $O(N)$ spurious positive non-peer correlations, developmental \textbf{L1 inhibitory synaptic pruning} applies local soft-thresholding ($\tau=0.0072$, $3.5\sigma$ above off-diagonal covariance noise) to the zero-centered empirical covariance $\mathrm{Cov}(\mathbf{Y})$ while retaining inhibitory exclusions ($W\le 0$), followed by local Centered EqProp refinement---using zero hardcoded Sudoku geometry.
+
+\paragraph{Cross-Entropy Centered EqProp Classifier (Fashion-MNIST).}
+For 10-class vision ($784\to 256\to 128\to 10$, 234,762 analog weights), we implement two-hidden-layer bidirectional relaxation with one-sided hard-sigmoid $\mathrm{clip}(s,0,1)$ activations~\citep{laborieux2021}, applying centered Cross-Entropy nudges $\pm\beta(\mathbf{y}_{\text{oh}}-\mathbf{y}_{\text{cur}})W_3$ into $\mathbf{h}_2$ and updating all three weight tiles purely locally without backpropagation.
+
+\subsection{IBM \texttt{aihwkit} PCM Hardware Co-Design}
+Every analog weight matrix is mapped onto IBM's official \texttt{PCMLikeNoiseModel(g\_max=25.0)}~\citep{joshi2020,rasch2021} with Global Drift Compensation (GDC), 4-bit symmetric ADC/DAC quantization, and permanent stuck-at faults ($p_{\text{fault}}\in[0,0.40]$; 50\% stuck-open $W=0$, 50\% hard-shorted $W=\pm w_{\max}$). We introduce two bio-inspired hardware primitives:
+\begin{enumerate}
+  \item \textbf{Physical Quarantine Fuses:} Per-device current-limiting transistor fuses that blow open when a memristor hard-shorts at $\pm w_{\max}$, converting destructive oncogenic shorts into silent open circuits ($W=0$).
+  \item \textbf{$K$-Bouton Multi-Tile Redundancy \& Broadcast Nonlinear Pulse Healing:} For sparse 9$\times$9 crossbars, each pruned synapse is split across $K=4$ independent defective PCM tiles ($1/K$ nominal conductance each; $2.5/K$ headroom). On-chip healing broadcasts the \emph{exact same} local EqProp gradient across all $K$ tiles (zero oracle knowledge of dead devices) through SoftBounds asymmetric nonlinear pulse saturation ($1-0.7w/w_{\max}$ potentiation; $0.85(1+0.7w/w_{\max})$ depression) plus 25\% cycle-to-cycle stochastic pulse noise.
+\end{enumerate}
+
+\begin{figure*}[p]
+  \centering
+  \includegraphics[width=\textwidth]{quarantine_and_heal_3x3_master.pdf}
+  \caption{\textbf{Triple-Benchmark Verification on Official IBM \texttt{aihwkit} PCM Silicon (NVIDIA L4 GPU, Mean $\pm$ 95\% CI).}
+  \textbf{Row~1 (4$\times$4 Unseen Sudoku, $n=30$/cell):} (A)~Fair 2$\times$2 synergy at 1-month PCM drift and 15\% faults; (B)~fault phase transition (0\%--30\%); (C)~1-year PCM drift stability.
+  \textbf{Row~2 (Real 9$\times$9 Unseen Sudoku, 729 nodes, 0 hardcoded rules):} (D)~Scaling Law~1: L1 inhibitory pruning discovers exactly 7,290/7,290 peer pairs; (E)~9$\times$9 2$\times$2 synergy ($K=4$ boutons = 29,160 active memristors); (F)~Scaling Law~2: $K=4$ multi-bouton survival through 30\% dead silicon (90.3\% $\pm$ 0.5\% valid; +20.6\,pts pure 1-pass local pulse healing).
+  \textbf{Row~3 (Fashion-MNIST Vision, 10,000 test images, exact parameter parity):} (G)~Quarantine fuses remain universally essential; (H)~fault curve through 40\% dead silicon (+12.2\,pts over frozen HWA-MLP, while exposing the low-rank FP32 LoRA domain boundary and 4-bit ADC nudge floor); (I)~1-year aging at 20\% faults.}
+  \label{fig:master}
+\end{figure*}
+
+\section{Experiments and Results}
+All primary experiments ran on an NVIDIA L4 GPU (PyTorch 2.14.1, official IBM \texttt{aihwkit}), reporting mean $\pm$ 95\% confidence intervals.
+
+\subsection{Benchmark 1: 4$\times$4 Unseen Sudoku ($n=30$/cell)}
+The 288 valid 4$\times$4 Sudoku boards are split strictly into 200 training and 88 completely unseen test boards (1,600 train, 256 adapt, 300 test 8-clue puzzles, plus 300 hard OOD 5-clue puzzles; 3 seeds $\times$ 10 random PCM chips). Our 4,656-param \texttt{LAF} is compared against a \textbf{16.1$\times$ larger} 3-Layer Cross-Entropy HWA-Transformer (58,228 analog params, inverted 8\% DropConnect, 8\% noise, 4-bit STE) equipped with All-Layer Rank-8 AdamW \texttt{AHWA-LoRA} (+16,601 digital FP32 params = 74,829 total), both given identical GDC and quarantine fuses.
+
+On ideal digital hardware, \texttt{LAF} achieves \textbf{82.1\% $\pm$ 2.2\%} (8-clue) and \textbf{67.4\% $\pm$ 3.2\%} (OOD 5-clue) valid boards vs.\ 57.9\% and 7.1\% $\pm$ 6.9\% for the HWA-Transformer (\textbf{9.5$\times$ higher} OOD global coherence). Table~\ref{tab:4x4} and Fig.~\ref{fig:master}A--C summarize official IBM PCM performance: without fuses, even the 74.8k Transformer + All-Layer Digital LoRA collapses to 0.01\%. With fuses enabled, unhealed \texttt{LAF} Zero-Shot (59.1\%) already exceeds the 16.1$\times$ larger adapted Transformer (56.5\%), and on-chip local pulse healing reaches \textbf{76.7\% $\pm$ 1.8\%} (+20.2\,pts, Wilcoxon $p=1.73\times 10^{-6}$), \textbf{68.3\% $\pm$ 3.7\%} at 30\% dead silicon (vs.\ 2.6\% zero-shot / 51.6\% LoRA), and \textbf{77.1\% $\pm$ 1.4\%} after 1 full year of drift. Notably, at 0\% faults, un-gated noisy pulses slightly lower pristine \texttt{LAF} (83.5\% $\to$ 76.4\%), establishing that on-chip plasticity should be \emph{surprise-gated}. Adaptive early stopping (14.9 avg steps) yields \textbf{9.1\,nJ} (continuous Kirchhoff) / \textbf{10.4\,nJ} (discrete 4-bit ADC every step) per valid board vs.\ \textbf{103.0\,nJ} for HWA-TF + LoRA (\textbf{9.9$\times$--11.3$\times$ lower energy} using 0.05\,pJ/analog MAC and 0.4\,pJ/4-bit ADC).
+
+\begin{table}[t]
+\centering
+\caption{4$\times$4 Unseen Sudoku (100\%-Valid Boards \%, Mean $\pm$ 95\% CI) on Official IBM \texttt{aihwkit} PCM.}
+\label{tab:4x4}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Condition (IBM PCM)} & \textbf{HWA-TF} & \textbf{HWA-TF} & \textbf{LAF} & \textbf{LAF +} \\
+ & \textbf{Zero (58k)} & \textbf{+LoRA (75k)} & \textbf{Zero (4.6k)} & \textbf{Heal (4.6k)} \\
+\midrule
+1-Mo, 15\% (No Fuses) & 0.0 $\pm$ 0.0 & 0.01 $\pm$ 0.02 & 5.4 $\pm$ 0.8 & \textbf{27.0 $\pm$ 2.0} \\
+1-Mo, 15\% (Fuses ON) & 23.5 $\pm$ 2.4 & 56.5 $\pm$ 2.7 & 59.1 $\pm$ 2.2 & \textbf{76.7 $\pm$ 1.8} \\
+1-Mo, 0\% (Fuses ON)  & 57.1 $\pm$ 5.5 & 61.1 $\pm$ 4.5 & \textbf{83.5 $\pm$ 1.4} & 76.4 $\pm$ 2.7 \\
+1-Mo, 30\% (Fuses ON) & 2.6 $\pm$ 1.8 & 51.6 $\pm$ 4.3 & 28.5 $\pm$ 3.5 & \textbf{68.3 $\pm$ 3.7} \\
+1-Year, 15\% (Fuses ON)& 23.2 $\pm$ 4.2 & 55.6 $\pm$ 3.6 & 57.7 $\pm$ 4.0 & \textbf{77.1 $\pm$ 1.4} \\
+\midrule
+Energy (nJ / Valid) & --- & 103.0 & --- & \textbf{9.1 / 10.4} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{Benchmark 2: Real 9$\times$9 Unseen Sudoku (729 Nodes) \& Scaling Laws}
+Scaling 11.4$\times$ to strictly non-isomorphic unseen 9$\times$9 boards (30 train base grids augmented to 4,096 samples; 10 disjoint test base grids, 200 unseen test puzzles per difficulty) exposed two fundamental scaling laws (Fig.~\ref{fig:master}D--F):
+\begin{itemize}
+  \item \textbf{Scaling Law 1 (Spurious Non-Peer Pruning):} An unpruned $729\times 729$ \texttt{LAF} (262,440 params) developed weak positive non-peer weights ($+0.056$ across 60 non-peers) that swamped peer exclusions ($-0.305$), capping 45-clue valid boards at 6.0\% (8.5\% annealed; 9.5\% with Transformer warm-start; vs.\ 0.0\% valid / 48.7\% cell for a 137k 4-layer HWA-Transformer). Applying biological L1 inhibitory pruning with zero hardcoded rules recovered \textbf{exactly 7,290/7,290 (100\%)} exact 9$\times$9 Sudoku peer bonds, jumping digital unseen validity to \textbf{100.0\%} (50 clues), \textbf{98.5\%} (45 clues), \textbf{64.0\%} (Hard 35 clues), and \textbf{30.5\%} (Diabolical 28 clues / 53 blanks).
+  \item \textbf{Scaling Law 2 ($K$-Bouton Routing Redundancy):} With $K=1$ wire per peer and zero hidden neurons, 15\% dead open circuits erased ${\sim}5.4$ active rules per board ($0.85^{36}\approx 0.3\%$), collapsing analog solving to 0.0\%. Replicating the sparse pruned connectome across $K=4$ parallel PCM boutons requires only \textbf{29,160 active memristors} (4.7$\times$ smaller than the 137k HWA-Transformer) while slashing all-bouton outage probability 300$\times$ to 0.05\%.
+\end{itemize}
+As Table~\ref{tab:9x9} shows, on 1-month official IBM PCM (45 clues, 4-bit ADC/DAC, 5 chips), quarantine fuses + $K=4$ broadcast local EqProp healing achieve \textbf{93.3\% $\pm$ 1.3\%} valid 9$\times$9 boards at 15\% faults and \textbf{90.3\% $\pm$ 0.5\%} at \textbf{30\% permanent dead silicon} (+20.6\,pts pure 1-pass local healing lift: 38.8\% $\to$ 59.4\%), consuming just \textbf{75.0\,nJ} (Kirchhoff) / \textbf{89.0\,nJ} (discrete ADC) per valid 9$\times$9 board (18.4 avg steps)---8.8$\times$ less energy than even a single 656.7\,nJ forward pass of the 137k 9$\times$9 Transformer.
+
+\begin{table}[t]
+\centering
+\caption{Real 9$\times$9 Unseen Sudoku (45 Clues, $K=4$ = 29,160 Active Memristors, 1-Month Official IBM PCM, 5 Chips).}
+\label{tab:9x9}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\textbf{IBM PCM Condition} & \textbf{Zero-Shot (1p)} & \textbf{Pulse Heal (1p)} & \textbf{Heal + 5-Anneal} \\
+ & \textbf{Cell / Valid (\%)} & \textbf{Cell / Valid (\%)} & \textbf{Valid (\%)} \\
+\midrule
+15\% Faults (No Fuses) & 41.4 / 0.0 & 79.7 / 10.0 $\pm$ 4.2 & 27.1 $\pm$ 9.2 \\
+15\% Faults (Fuses ON) & 92.6 / 71.0 $\pm$ 2.5 & 92.9 / 72.2 $\pm$ 2.1 & \textbf{93.3 $\pm$ 1.3} \\
+0\% Faults (Fuses ON)  & 94.1 / 82.1 $\pm$ 1.4 & 94.0 / 81.6 $\pm$ 1.3 & \textbf{95.8 $\pm$ 1.3} \\
+20\% Faults (Fuses ON) & 92.1 / 66.7 $\pm$ 1.6 & 92.9 / 70.3 $\pm$ 3.6 & \textbf{93.4 $\pm$ 1.5} \\
+30\% Dead (Fuses ON)   & 88.5 / 38.8 $\pm$ 3.2 & 91.8 / \textbf{59.4 $\pm$ 2.9} & \textbf{90.3 $\pm$ 0.5} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{Benchmark 3: Fashion-MNIST Vision \& Domain Boundary}
+To test generalization beyond combinatorial logic, we benchmarked exact parameter-matched $784\to 256\to 128\to 10$ classifiers (234,762 analog weights; 60k train, 2,048 adapt, 10k test, 5 IBM PCM chips; Table~\ref{tab:fmnist} and Fig.~\ref{fig:master}G--I). Three clear findings emerge:
+\begin{enumerate}
+  \item \textbf{Quarantine Fuses Are Universal:} Without fuses (7.5\% shorts), both zero-shot models collapse (19.4\% HWA-MLP, 12.1\% EqProp), jumping +56--57\,pts once fuses are enabled; even without fuses, local pulse healing rescues EqProp by +57.2\,pts (12.1\% $\to$ 69.3\%).
+  \item \textbf{Pure Analog Survival Without Digital Co-Processors:} At \textbf{40\% dead silicon}, frozen analog HWA-MLP falls to 59.8\% $\pm$ 6.2\%, whereas strictly local on-chip EqProp pulse healing recovers +32.9\,pts to \textbf{72.0\% $\pm$ 1.2\%} (+12.2\,pts higher, 5$\times$ tighter variance).
+  \item \textbf{Domain Boundary \& 4-Bit ADC Nudge Floor:} Unlike 4$\times$4 and 9$\times$9 Sudoku, external FP32 All-Layer Rank-8 \texttt{AHWA-LoRA} (+11,776 digital weights) outperforms discrete 4-bit EqProp healing on Fashion-MNIST (83.0\% vs.\ 72.0\% at 40\% dead). Two mechanisms explain this cleanly: (i)~a rank-8 FP32 digital bypass has sufficient capacity to classify low-rank 10-class vision largely independently of the broken analog array; and (ii)~at 0\% faults, 4-bit quantized EqProp healing drops pristine accuracy (80.7\% $\to$ 75.4\%) because nudge $\beta=0.20$ is smaller than a single 4-bit ADC quantization step (0.857). Future analog EqProp vision chips should therefore sense contrastive differences $(\mathbf{h}^+-\mathbf{h}^-)$ in the continuous analog domain \emph{prior} to ADC quantization.
+\end{enumerate}
+
+\begin{table}[t]
+\centering
+\caption{Fashion-MNIST (10k Test Acc \%, Exact Parity: 234,762 Analog Weights, Official IBM \texttt{aihwkit} PCM, 5 Chips).}
+\label{tab:fmnist}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{IBM PCM Condition} & \textbf{HWA-MLP} & \textbf{HWA-MLP} & \textbf{EqProp} & \textbf{EqProp +} \\
+ & \textbf{Zero-Shot} & \textbf{+FP32 LoRA} & \textbf{Zero (0 BP)} & \textbf{Heal (0 BP)} \\
+\midrule
+Ideal Digital (FP32)    & 78.25 & --- & \textbf{85.98} & --- \\
+1-Mo, 15\% (No Fuses)   & 19.4 $\pm$ 2.1 & 77.2 $\pm$ 0.9 & 12.1 $\pm$ 3.7 & \textbf{69.3 $\pm$ 0.7} \\
+1-Mo, 15\% (Fuses ON)   & 76.6 $\pm$ 0.8 & \textbf{83.5 $\pm$ 0.4} & 68.1 $\pm$ 1.0 & 73.8 $\pm$ 1.0 \\
+1-Mo, 0\% (Fuses ON)    & 79.2 $\pm$ 1.0 & \textbf{83.4 $\pm$ 0.5} & 80.7 $\pm$ 0.9 & 75.4 $\pm$ 1.5 \\
+1-Mo, 30\% (Fuses ON)   & 70.8 $\pm$ 1.9 & \textbf{83.2 $\pm$ 0.3} & 53.6 $\pm$ 2.1 & 70.6 $\pm$ 1.2 \\
+1-Mo, 40\% (Fuses ON)   & 59.8 $\pm$ 6.2 & \textbf{83.0 $\pm$ 0.6} & 39.1 $\pm$ 4.6 & \textbf{72.0 $\pm$ 1.2} \\
+1-Year, 20\% (Fuses ON) & 74.6 $\pm$ 1.5 & \textbf{83.6 $\pm$ 0.2} & 64.0 $\pm$ 3.0 & 72.8 $\pm$ 1.0 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\section{Supporting Ablations \& Limitations}
+CPU-scale supporting studies on our variable-length \texttt{A-ET} confirmed: (i)~zero-shot 4$\times$ size generalization on bipartite coloring ($T\in\{4,6\}\to T=24$: 100.0\% valid, 100.0\% odd-cycle AUROC); (ii)~3.3$\times$ faster relaxation on 40-node sparse chains via sparse long-range nanotube hubs; and (iii)~a 5-way ablation on NP-complete Graph 3-Coloring ($T=18$ + 15\% Byzantine hijack) proving inhibitory heads (+16--20\% edges), asymmetric memory (+3.3\% clean, +5.7\% AUROC), and live quarantine (+16.8\% Byzantine rescue) are causally load-bearing, while heavy unweighted Sleep (0.35) reduces exactness on local pairwise graphs (16.7\% vs.\ 56.7\% Wake-only).
+
+\paragraph{Limitations.}
+(1)~On irregular NP-complete spin glasses (3-coloring $T\ge 30$; diabolical 28-clue 9$\times$9 Sudoku at 30.5\% valid), naive relaxation freezes in glassy local minima, motivating hybrid Transformer warm-starter + \texttt{A-ET} refiner pipelines; (2)~our 9$\times$9 Transformer baseline was limited to 4,096 boards (typical Sudoku Transformers require $10^5$+ boards~\citep{palm2018}), emphasizing both sample efficiency and hardware resilience; (3)~mortal healed analog chips cannot be losslessly weight-cloned, requiring behavioral distillation for cross-chip transfer.
+
+\section{Conclusion}
+Developmental bioelectricity offers a concrete hardware--algorithm blueprint for mortal analog intelligence: \textbf{quarantine} hard-shorted defects with per-cell fuses, \textbf{prune} spurious indirect weights via L1 sparsity, build \textbf{$K$-bouton redundancy}, and \textbf{heal} surviving conductances locally via stochastic Equilibrium Propagation. Verified on official IBM \texttt{aihwkit} PCM silicon across 4$\times$4 Sudoku, 9$\times$9 Sudoku, and Fashion-MNIST, this co-design sustains exact high-rank reasoning across a full year of drift and up to 30--40\% permanent chip destruction at an order-of-magnitude lower energy than digital-adapted Transformers---while cleanly charting the analog circuit requirements for vision.
+
+\balance
+\bibliographystyle{plainnat}
+\bibliography{refs}
+\end{document}

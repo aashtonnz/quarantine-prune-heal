@@ -63,3 +63,33 @@ quarantine-prune-heal/
     ├── 02_sudoku9x9_pruned_pcm.py       # 9x9 Unseen Sudoku (L1 Pruning + K=4 PCM)
     ├── 03_fmnist_eqprop_pcm.py          # Fashion-MNIST Vision (EqProp vs HWA-MLP + LoRA)
     └── make_master_figure.py            # Reproduces Figure 1 (3x3 PDF + 300-DPI PNG)
+```
+
+---
+
+## Reproducing the Experiments
+
+All scripts are self-contained and tested on a single GPU (Google Colab Pro NVIDIA L4, PyTorch 2.14.1, official IBM `aihwkit`):
+
+```bash
+pip install aihwkit torch torchvision matplotlib scipy
+
+python experiments/01_sudoku4x4_pcm.py
+python experiments/02_sudoku9x9_pruned_pcm.py
+python experiments/03_fmnist_eqprop_pcm.py
+python experiments/make_master_figure.py
+```
+
+---
+
+## Citation
+
+```bibtex
+@misc{slowjazzf4n2026quarantine,
+  title  = {Quarantine, Prune, and Heal: Mortal Self-Healing Analog Reasoning Across Scale via Bioelectricity-Inspired Energy Networks},
+  author = {@slowjazzf4n},
+  year   = {2026},
+  month  = {December},
+  note   = {Independent Research Preprint}
+}
+```

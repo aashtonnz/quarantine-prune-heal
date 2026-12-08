@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quarantine, Prune, and Heal — Mortal Self-Healing Analog Reasoning</title>
+  <meta name="description" content="Mortal Self-Healing Analog Reasoning Across Scale via Bioelectricity-Inspired Energy Networks — verified on official IBM aihwkit PCM silicon." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --blue: #0284c7;
+      --teal: #0d9488;
+      --purple: #7c3aed;
+      --soft-blue: #f0f9ff;
+      --soft-teal: #f0fdfa;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Hero */
+    header {
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 56px 0 42px;
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--teal);
+      background: var(--soft-teal);
+      border: 1px solid #99f6e4;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-size: clamp(1.9rem, 3.6vw, 2.75rem);
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      max-width: 860px;
+      margin: 0 auto 16px;
+      color: var(--text);
+    }
+
+    .authors {
+      font-size: 1.02rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .authors a {
+      color: var(--blue);
+      text-decoration: none;
+    }
+    .authors a:hover { text-decoration: underline; }
+
+    .affiliation {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 26px;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08);
+    }
+
+    .btn-primary {
+      background: var(--text);
+      color: #ffffff;
+      border-color: var(--text);
+    }
+    .btn-primary:hover { background: #1e293b; }
+
+    /* Headline Stats Strip */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin: 34px 0 38px;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 16px;
+      text-align: center;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03);
+    }
+
+    .stat-num {
+      font-size: 1.55rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--blue);
+      margin-bottom: 4px;
+    }
+
+    .stat-card:nth-child(2) .stat-num,
+    .stat-card:nth-child(3) .stat-num { color: var(--teal); }
+    .stat-card:nth-child(4) .stat-num { color: var(--purple); }
+
+    .stat-label {
+      font-size: 0.8rem;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+
+    /* Sections */
+    section {
+      margin-bottom: 46px;
+    }
+
+    h2 {
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-size: 1.65rem;
+      margin-bottom: 16px;
+      color: var(--text);
+      letter-spacing: -0.01em;
+    }
+
+    h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin: 22px 0 10px;
+      color: var(--text);
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 26px 28px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+    }
+
+    /* Toggle Tabs */
+    .tab-bar {
+      display: inline-flex;
+      background: #f1f5f9;
+      padding: 4px;
+      border-radius: 10px;
+      margin-bottom: 18px;
+      gap: 4px;
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      padding: 7px 15px;
+      border-radius: 7px;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .tab-btn.active {
+      background: #ffffff;
+      color: var(--text);
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+    }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+    .tab-panel p { margin-bottom: 12px; color: #1e293b; }
+    .tab-panel p:last-child { margin-bottom: 0; }
+
+    /* Figure */
+    .figure-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+
+    .figure-wrap img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 8px;
+    }
+
+    .figure-caption {
+      font-size: 0.87rem;
+      color: var(--muted);
+      margin-top: 14px;
+      line-height: 1.55;
+    }
+
+    /* 4 Primitives Grid */
+    .prim-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .prim-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+    }
+
+    .prim-tag {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--blue);
+      margin-bottom: 6px;
+    }
+
+    .prim-card h4 {
+      font-size: 1rem;
+      margin-bottom: 6px;
+    }
+
+    .prim-card p {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    /* Tables */
+    .table-scroll {
+      overflow-x: auto;
+      margin: 12px 0 20px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      min-width: 560px;
+    }
+
+    th, td {
+      padding: 11px 14px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th:first-child, td:first-child { text-align: left; font-weight: 500; }
+
+    thead th {
+      background: #f8fafc;
+      font-weight: 700;
+      color: var(--text);
+      font-size: 0.82rem;
+    }
+
+    tbody tr:last-child td { border-bottom: none; }
+    .hi { font-weight: 700; color: var(--blue); }
+    .hi-teal { font-weight: 700; color: var(--teal); }
+    .hi-purp { font-weight: 700; color: var(--purple); }
+
+    .callout {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-left: 4px solid #d97706;
+      border-radius: 8px;
+      padding: 14px 16px;
+      font-size: 0.9rem;
+      color: #78350f;
+      margin-top: 12px;
+    }
+
+    /* Code & BibTeX */
+    .code-box {
+      position: relative;
+      background: #0f172a;
+      color: #e2e8f0;
+      border-radius: 12px;
+      padding: 18px 20px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem;
+      line-height: 1.55;
+      overflow-x: auto;
+    }
+
+    .copy-btn {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: #1e293b;
+      color: #f8fafc;
+      border: 1px solid #334155;
+      border-radius: 7px;
+      padding: 5px 11px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .copy-btn:hover { background: #334155; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0 44px;
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    footer a { color: var(--blue); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+
+    @media (max-width: 760px) {
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .prim-grid { grid-template-columns: 1fr; }
+      .card { padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container">
+      <div class="badge">Preprint &middot; Official IBM aihwkit PCM Verification &middot; Dec 2026</div>
+      <h1>Quarantine, Prune, and Heal: Mortal Self-Healing Analog Reasoning Across Scale via Bioelectricity-Inspired Energy Networks</h1>
+      <div class="authors">
+        <a href="https://x.com/slowjazzf4n" target="_blank" rel="noopener">@slowjazzf4n</a>
+      </div>
+      <div class="affiliation">
+        Independent Research &middot; <a href="mailto:slowjazzf4n@gmail.com" style="color:inherit;">slowjazzf4n@gmail.com</a>
+      </div>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="paper/quarantine_prune_heal.pdf" target="_blank" rel="noopener">📄 Read Paper (PDF)</a>
+        <!-- Replace YOUR_USERNAME below with your GitHub username -->
+        <a class="btn" href="https://github.com/YOUR_USERNAME/quarantine-prune-heal" target="_blank" rel="noopener">💻 Code (GitHub)</a>
+        <a class="btn" href="https://x.com/slowjazzf4n" target="_blank" rel="noopener">𝕏 Follow Thread</a>
+        <a class="btn" href="#bibtex">📚 BibTeX</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- Headline Metrics -->
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-num">76.7% vs 56.5%</div>
+        <div class="stat-label">4&times;4 unseen Sudoku at 1-Mo IBM PCM &amp; 15% faults (16.1&times; smaller, 0 BP)</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">7,290 / 7,290</div>
+        <div class="stat-label">Exact 9&times;9 Sudoku peer rules discovered by L1 pruning (0 hardcoded)</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">90.3% &plusmn; 0.5%</div>
+        <div class="stat-label">Valid 9&times;9 Sudoku with <strong>30% of the PCM chip permanently dead</strong></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">11.3&times; Less Energy</div>
+        <div class="stat-label">9.1 nJ vs 103.0 nJ per valid 4&times;4 board (75.0 nJ on real 9&times;9)</div>
+      </div>
+    </div>
+
+    <!-- Overview Toggle: Plain English vs Technical Abstract -->
+    <section>
+      <div class="card">
+        <div class="tab-bar" role="tablist">
+          <button class="tab-btn active" onclick="switchTab('plain', this)">Plain-English Overview</button>
+          <button class="tab-btn" onclick="switchTab('abstract', this)">Technical Abstract</button>
+        </div>
+
+        <div id="tab-plain" class="tab-panel active">
+          <p><strong>Swiss Watches vs. Living Tissue:</strong> Standard AI works like a Swiss watch—fast and precise on pristine, ultra-expensive digital GPUs, yet brittle if components drift or break. Analog chips (using tiny adjustable resistors called Phase-Change Memory) could slash AI energy use, but real analog chips are messy: their values slowly fade over months, and 15–30% of their microscopic parts can fail permanently.</p>
+          <p>Inspired by biologist Michael Levin’s work on <strong>developmental bioelectricity</strong>—how living cells use slow electricity to build bodies, wall off rogue tumor cells, prune noisy wiring, and heal around missing parts—we co-designed a self-healing energy-based AI and analog chip protocol with <strong>zero backpropagation</strong>.</p>
+          <p>Tested on an NVIDIA L4 GPU using IBM’s official <code>aihwkit</code> simulator (calibrated on one million real PCM devices), pairing simple <strong>quarantine fuses</strong> (disconnecting short-circuited parts) with <strong>100% local on-chip pulse healing</strong> lets tiny energy networks solve 4&times;4 and real 9&times;9 Sudoku even after <strong>1 full year of aging</strong> and <strong>30% permanent chip destruction</strong>—at roughly <strong>10&times; lower energy</strong> than a 16&times; larger digital-adapted Transformer. Testing Fashion-MNIST vision also cleanly mapped where low-rank digital adapters still win and identified a concrete circuit fix for future vision chips.</p>
+        </div>
+
+        <div id="tab-abstract" class="tab-panel">
+          <p>Analog In-Memory Computing (AIMC) with Phase-Change Memory (PCM) promises order-of-magnitude energy savings by bypassing the von Neumann memory wall, yet physical crossbars suffer from device mismatch, power-law conductance drift, 4-bit ADC/DAC quantization, and permanent stuck-at defects. Existing workarounds pair frozen analog weights with external digital Low-Rank Adaptation (<code>AHWA-LoRA</code>) co-processors.</p>
+          <p>Inspired by developmental bioelectricity, we present a <strong>Quarantine, Prune, and Heal</strong> co-design combining <strong>Wake–Sleep Energy Networks (LAF/A-ET)</strong>, <strong>physical quarantine fuses</strong>, <strong>L1 inhibitory pruning</strong>, and <strong>K-bouton multi-tile redundancy</strong>, trained and healed strictly through <strong>100% local nonlinear stochastic Equilibrium Propagation (zero backpropagation)</strong>.</p>
+          <p>Across three NVIDIA L4 benchmarks using IBM’s official <code>aihwkit</code> <code>PCMLikeNoiseModel</code> (10<sup>6</sup> PCM devices): (1) On 88 unseen 4&times;4 Sudoku boards (<em>n</em> = 30/cell), our 4,656-param LAF beats a 16.1&times; larger HWA-Transformer + All-Layer Digital Rank-8 LoRA (74,829 params), reaching <strong>76.7% &plusmn; 1.8%</strong> vs. 56.5% &plusmn; 2.7% valid boards at 1-month drift and 15% faults, <strong>68.3% &plusmn; 3.7%</strong> at 30% dead silicon, <strong>77.1% &plusmn; 1.4%</strong> at 1 year, and <strong>9.1–10.4 nJ</strong> vs. 103.0 nJ/board. (2) On real 9&times;9 Sudoku (729 nodes), L1 pruning discovers exactly <strong>7,290/7,290 (100%)</strong> peer rules and K = 4 PCM tiles (29,160 active memristors) sustain <strong>93.3% &plusmn; 1.3%</strong> valid boards at 15% faults and <strong>90.3% &plusmn; 0.5%</strong> at 30% dead silicon (75.0 nJ/board). (3) On Fashion-MNIST (10,000 test images, exact parameter parity), quarantine fuses remain universally essential and local pulse healing beats frozen HWA-MLPs by <strong>+12.2 pts</strong> at 40% dead silicon (72.0% vs. 59.8%), while exposing the domain boundary where external FP32 LoRA outperforms 4-bit quantized EqProp on low-rank vision (83.0% vs. 72.0%) due to a 4-bit ADC nudge floor.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Master 3x3 Figure -->
+    <section>
+      <h2>Triple-Benchmark Verification on Official IBM <code>aihwkit</code></h2>
+      <div class="figure-wrap">
+        <a href="paper/quarantine_and_heal_3x3_master.png" target="_blank" rel="noopener">
+          <img src="paper/quarantine_and_heal_3x3_master.png" alt="3x3 Master Publication Figure covering 4x4 Sudoku, 9x9 Sudoku, and Fashion-MNIST on IBM aihwkit PCM" />
+        </a>
+        <div class="figure-caption">
+          <strong>Figure 1 (click to zoom):</strong> Verified NVIDIA L4 + IBM <code>aihwkit</code> <code>PCMLikeNoiseModel</code> results (mean &plusmn; 95% CI).
+          <strong>Row 1 (4&times;4 Unseen Sudoku, <em>n</em> = 30/cell):</strong> 2&times;2 synergy, 0–30% fault phase transition, and 1-year aging.
+          <strong>Row 2 (Real 9&times;9 Unseen Sudoku, 729 nodes):</strong> Scaling Law 1 (exact 7,290/7,290 L1 pruning), 9&times;9 2&times;2 synergy, and Scaling Law 2 (K = 4 multi-bouton survival at 30% dead silicon).
+          <strong>Row 3 (Fashion-MNIST Vision, 10k test):</strong> Universal fuse necessity, 0–40% fault curve &amp; domain boundary vs. FP32 LoRA, and 1-year aging.
+        </div>
+      </div>
+    </section>
+
+    <!-- Four Biological Primitives -->
+    <section>
+      <h2>Four Bioelectricity-Inspired Co-Design Primitives</h2>
+      <div class="prim-grid">
+        <div class="prim-card">
+          <div class="prim-tag">1 &middot; Quarantine</div>
+          <h4>Physical Quarantine Fuses</h4>
+          <p>Inspired by healthy tissue sealing gap junctions around oncogenic cells: simple current-limiting fuses blow hard-shorted memristors into silent open circuits, rescuing both Transformers and energy networks from 0% short-circuit collapse.</p>
+        </div>
+        <div class="prim-card">
+          <div class="prim-tag">2 &middot; Prune</div>
+          <h4>L1 Inhibitory Synaptic Pruning</h4>
+          <p>Eliminates O(N) spurious positive non-peer correlations at scale. On 729-node 9&times;9 Sudoku, local covariance pruning discovers literally 7,290 / 7,290 exact peer constraints with zero hardcoded rules.</p>
+        </div>
+        <div class="prim-card">
+          <div class="prim-tag">3 &middot; Redundancy</div>
+          <h4>K-Bouton Multi-Tile Innervation</h4>
+          <p>Replicating sparse pruned synapses across K = 4 parallel PCM tiles uses only 29,160 active memristors (4.7&times; smaller than a 137k Transformer) while cutting all-path outage risk 300&times; to 0.05%.</p>
+        </div>
+        <div class="prim-card">
+          <div class="prim-tag">4 &middot; Heal</div>
+          <h4>Local Nonlinear Pulse EqProp</h4>
+          <p>Broadcasts strictly local contrastive voltage updates across surviving memristors through SoftBounds nonlinear saturation + 25% pulse noise—healing up to 30–40% dead silicon with zero backpropagation or digital co-processor.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Summary Tables -->
+    <section>
+      <h2>Verified Quantitative Summary</h2>
+
+      <h3>1. 4&times;4 Unseen Sudoku (Valid Boards %, <em>n</em> = 30/cell, Official IBM PCM)</h3>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>IBM PCM Condition</th>
+              <th>HWA-TF Zero (58k)</th>
+              <th>HWA-TF + LoRA (75k, BP)</th>
+              <th>LAF Zero (4.6k)</th>
+              <th>LAF + Pulse Heal (4.6k, 0 BP)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>1-Mo, 15% Faults (No Fuses)</td><td>0.0 &plusmn; 0.0%</td><td>0.01 &plusmn; 0.02%</td><td>5.4 &plusmn; 0.8%</td><td class="hi">27.0 &plusmn; 2.0%</td></tr>
+            <tr><td>1-Mo, 15% Faults (Fuses ON)</td><td>23.5 &plusmn; 2.4%</td><td>56.5 &plusmn; 2.7%</td><td>59.1 &plusmn; 2.2%</td><td class="hi">76.7 &plusmn; 1.8%</td></tr>
+            <tr><td>1-Mo, 30% Dead Silicon (Fuses ON)</td><td>2.6 &plusmn; 1.8%</td><td>51.6 &plusmn; 4.3%</td><td>28.5 &plusmn; 3.5%</td><td class="hi">68.3 &plusmn; 3.7%</td></tr>
+            <tr><td>1 Full Year Drift, 15% (Fuses ON)</td><td>23.2 &plusmn; 4.2%</td><td>55.6 &plusmn; 3.6%</td><td>57.7 &plusmn; 4.0%</td><td class="hi">77.1 &plusmn; 1.4%</td></tr>
+            <tr><td>Energy per Valid Board</td><td>—</td><td>103.0 nJ</td><td>—</td><td class="hi">9.1 nJ (Kirchhoff) / 10.4 nJ (ADC)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>2. Real 9&times;9 Unseen Sudoku (45 Clues, K = 4 = 29,160 Memristors, 1-Mo IBM PCM, 5 Chips)</h3>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>IBM PCM Condition</th>
+              <th>Zero-Shot 1-Pass (Cell / Valid)</th>
+              <th>On-Chip Pulse Heal 1-Pass</th>
+              <th>Pulse Heal + 5-Anneal (Valid)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>15% Faults (No Fuses)</td><td>41.4% / 0.0%</td><td>79.7% / 10.0 &plusmn; 4.2%</td><td>27.1 &plusmn; 9.2%</td></tr>
+            <tr><td>15% Faults (Fuses ON)</td><td>92.6% / 71.0 &plusmn; 2.5%</td><td>92.9% / 72.2 &plusmn; 2.1%</td><td class="hi-teal">93.3 &plusmn; 1.3% (75.0 nJ/board)</td></tr>
+            <tr><td>0% Faults (Fuses ON)</td><td>94.1% / 82.1 &plusmn; 1.4%</td><td>94.0% / 81.6 &plusmn; 1.3%</td><td class="hi-teal">95.8 &plusmn; 1.3%</td></tr>
+            <tr><td>30% Permanent Dead Silicon (Fuses ON)</td><td>88.5% / 38.8 &plusmn; 3.2%</td><td class="hi">91.8% / 59.4 &plusmn; 2.9% (+20.6 pts)</td><td class="hi-teal">90.3 &plusmn; 0.5%</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>3. Fashion-MNIST Vision (10,000 Test Images, Exact 234,762-Weight Parity, 5 Chips)</h3>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>IBM PCM Condition</th>
+              <th>HWA-MLP Zero</th>
+              <th>HWA-MLP + FP32 LoRA</th>
+              <th>EqProp Zero (0 BP)</th>
+              <th>EqProp + Pulse Heal (0 BP)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>1-Mo, 15% Faults (No Fuses)</td><td>19.4 &plusmn; 2.1%</td><td>77.2 &plusmn; 0.9%</td><td>12.1 &plusmn; 3.7%</td><td class="hi-purp">69.3 &plusmn; 0.7% (+57.2 pts)</td></tr>
+            <tr><td>1-Mo, 15% Faults (Fuses ON)</td><td>76.6 &plusmn; 0.8%</td><td><strong>83.5 &plusmn; 0.4%</strong></td><td>68.1 &plusmn; 1.0%</td><td>73.8 &plusmn; 1.0%</td></tr>
+            <tr><td>1-Mo, 40% Dead Silicon (Fuses ON)</td><td>59.8 &plusmn; 6.2%</td><td><strong>83.0 &plusmn; 0.6%</strong></td><td>39.1 &plusmn; 4.6%</td><td class="hi-purp">72.0 &plusmn; 1.2% (+12.2 vs HWA-0)</td></tr>
+            <tr><td>1 Full Year Drift, 20% (Fuses ON)</td><td>74.6 &plusmn; 1.5%</td><td><strong>83.6 &plusmn; 0.2%</strong></td><td>64.0 &plusmn; 3.0%</td><td>72.8 &plusmn; 1.0%</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout">
+        <strong>Honest Domain Boundary &amp; Circuit Insight:</strong> On low-rank 10-class vision (Fashion-MNIST), external FP32 Rank-8 LoRA (+11.8k digital weights) outperforms 4-bit quantized EqProp (83.0% vs. 72.0%) because an 8D floating-point digital bypass can classify vision around the broken array, while rounding small EqProp nudges (&beta; = 0.20) through a 4-bit ADC (step 0.857) clips visual gradients. Future analog EqProp vision chips should sense contrastive differences (<strong>h</strong><sup>+</sup> &minus; <strong>h</strong><sup>&minus;</sup>) in the continuous analog domain <em>prior</em> to ADC conversion.
+      </div>
+    </section>
+
+    <!-- BibTeX -->
+    <section id="bibtex">
+      <h2>Citation</h2>
+      <div class="code-box">
+        <button class="copy-btn" onclick="copyBib()">Copy BibTeX</button>
+<pre id="bib-text">@misc{slowjazzf4n2026quarantine,
+  title  = {Quarantine, Prune, and Heal: Mortal Self-Healing Analog Reasoning
+            Across Scale via Bioelectricity-Inspired Energy Networks},
+  author = {@slowjazzf4n},
+  year   = {2026},
+  month  = {December},
+  note   = {Independent Research Preprint}
+}</pre>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>
+        Built as independent research by <a href="https://x.com/slowjazzf4n" target="_blank" rel="noopener">@slowjazzf4n</a> &middot;
+        <a href="paper/quarantine_prune_heal.pdf" target="_blank" rel="noopener">Preprint PDF</a> &middot;
+        <a href="mailto:slowjazzf4n@gmail.com">Contact</a>
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    function switchTab(id, btn) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('tab-' + id).classList.add('active');
+      btn.classList.add('active');
+    }
+
+    function copyBib() {
+      const text = document.getElementById('bib-text').innerText;
+      navigator.clipboard.writeText(text).then(() => {
+        const btn = document.querySelector('.copy-btn');
+        btn.textContent = 'Copied!';
+        setTimeout(() => { btn.textContent = 'Copy BibTeX'; }, 1800);
+      });
+    }
+  </script>
+
+</body>
+</html>
